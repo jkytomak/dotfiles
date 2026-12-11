@@ -21,6 +21,14 @@ Install Xcode from the Mac App Store.
 
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/jkytomak/dotfiles/master/terminal-setup.sh)"
 
+### Claude Code profiles (Terminal.app)
+
+One Terminal profile per Claude config dir, each its own background colour, plus a darker shade of the same hue for a high-effort variant:
+
+- Shell → Startup → Run command: `. ~/workspaces/<project>/profile-claude<N>.sh [effort]`, "Run inside shell" ticked
+- The script sets `CLAUDE_CONFIG_DIR` and runs `claude`, adding `--effort <effort>` only when given (`low|medium|high|xhigh|max`); use an explicit `if`, since zsh does not word-split `${effort:+--effort "$effort"}` when the script is sourced
+- Shade: Text → Background swatch → colour picker sliders → HSB, same Hue and Saturation, Brightness 10–15 lower
+
 ## Nvm + npms
 
     brew install nvm node
