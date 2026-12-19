@@ -28,6 +28,7 @@ One Terminal profile per Claude config dir, each its own background colour, plus
 - Shell → Startup → Run command: `. ~/workspaces/<project>/profile-claude<N>.sh [effort]`, "Run inside shell" ticked
 - The script sets `CLAUDE_CONFIG_DIR` and runs `claude`, adding `--effort <effort>` only when given (`low|medium|high|xhigh|max`); use an explicit `if`, since zsh does not word-split `${effort:+--effort "$effort"}` when the script is sourced
 - Shade: Text → Background swatch → colour picker sliders → HSB, same Hue and Saturation, Brightness 10–15 lower
+- Keyboard → "Use Option as Meta key" unticked: with it on, Option+2 sends Esc+2 and `@` cannot be typed on a Finnish layout. Claude Code's `/terminal-setup` ticks it for Option+Enter newlines, so don't run it; Shift+Enter or Ctrl+J gives a newline instead
 
 ## Nvm + npms
 
